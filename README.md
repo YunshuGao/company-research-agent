@@ -2,7 +2,7 @@
 
 Name a company or ask a question about one. The agent reads the company's filings, stock exchange announcements, market data and news, and writes one report that names its sources.
 
-I built it in November 2026 with Claude Code. It runs on the Claude API and Python.
+I built it with Claude Code on 4 November 2026 and have used it privately since then. This public copy was uploaded on 30 December 2026. It runs on the Claude API and Python.
 
 ## Why it works this way
 
