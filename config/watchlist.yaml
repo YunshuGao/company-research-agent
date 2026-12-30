@@ -1,0 +1,11 @@
+# Sample watchlist. Replace it with your own companies.
+thresholds:
+  daily_move_pct: 4.0
+  crypto_move_pct: 7.0
+  near_52w_pct: 2.0
+  earnings_within_days: 7
+
+items:
+  - {symbol: MSFT, market: us, note: Sample}
+  - {symbol: CBA.AX, market: asx, asx_code: CBA, note: Sample}
+  - {symbol: BTC-USD, market: crypto, coingecko_id: bitcoin, note: Sample}
