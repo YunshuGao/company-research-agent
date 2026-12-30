@@ -39,6 +39,8 @@ _load_dotenv()
 EDGAR_USER_AGENT = os.environ.get("EDGAR_USER_AGENT", "invagent/0.1 (contact@example.com)")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
+WHATSAPP_PHONE = os.environ.get("WHATSAPP_PHONE", "")
+WHATSAPP_APIKEY = os.environ.get("WHATSAPP_APIKEY", "")
 
 MODEL = os.environ.get("INVAGENT_MODEL", "claude-opus-5-5")
 

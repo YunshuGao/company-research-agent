@@ -20,6 +20,8 @@ The rule about numbers is an instruction, not a guarantee. That is why the sourc
 
 ## See a result
 
+[A daily brief](examples/daily-brief.md) shows what reached my phone on 29 December 2026.
+
 [Three questions about one quarterly filing](examples/nvidia-10q-questions.md) shows what comes back. The figures in it were checked against the filing on 30 December 2026.
 
 ## How it runs
@@ -29,7 +31,7 @@ The rule about numbers is an instruction, not a guarantee. That is why the sourc
 3. It reads what comes back, and opens the filing or announcement when a headline is not enough.
 4. It writes the report in English with a short summary in Chinese, and saves it as a file.
 
-A second, smaller part checks a list of companies once a day and sends a short brief. It uses fixed rules, so it needs no AI and costs nothing: a large price move, a results date coming up, or a new filing or announcement.
+A second, smaller part checks a list of companies once a day and sends a short brief to my phone on WhatsApp. Telegram works too. It uses fixed rules, so it needs no AI and costs nothing: a large price move, a results date coming up, or a new filing or announcement.
 
 ## Try it
 
@@ -71,14 +73,15 @@ invagent/tools.py      the 13 tools that Claude can call
 invagent/data/         one file for each source: prices, SEC, ASX, crypto, news, documents
 invagent/monitor.py    the daily check of a list of companies
 config/watchlist.yaml  a sample list
-tests/                 six tests
+tests/                 eight tests
 ```
 
-My own list of companies, saved reports and settings are not included.
+Apart from that one brief, my own list of companies, saved reports and settings are not included.
 
 ## Limits
 
 - Prices come from Yahoo Finance and are delayed. The Yahoo and ASX connections are unofficial, so they can stop working without notice. Check the terms of each source before you use it for more than personal study.
+- WhatsApp messages go through CallMeBot, a free service that is not part of WhatsApp. The text passes through it, so do not send anything private.
 - Some news sites block automated readers, so the agent sometimes has only the headline.
 - It is a research tool. Nothing it writes is financial advice.
 

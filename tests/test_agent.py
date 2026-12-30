@@ -2,7 +2,7 @@
 
 from types import SimpleNamespace as NS
 
-from invagent import research
+from invagent import notify, research
 from invagent.data import fetch
 from invagent.notify import split_message
 from invagent.tools import ALL_TOOLS
@@ -87,3 +87,31 @@ def test_long_messages_are_split_without_losing_a_line():
     parts = split_message(text, limit=300)
     assert all(len(p) <= 310 and p.count("```") % 2 == 0 for p in parts)
     assert [l for p in parts for l in p.split("\n") if l.startswith("row")] == [f"row {i}" for i in range(200)]
+
+
+def test_whatsapp_checks_the_reply_and_never_shows_the_key(monkeypatch, capsys):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(notify, "WHATSAPP_PHONE", "000")
+    monkeypatch.setattr(notify, "WHATSAPP_APIKEY", "test-key")
+    monkeypatch.setattr(notify, "TELEGRAM_BOT_TOKEN", "")
+    reply = SimpleNamespace(text="APIKey is invalid", raise_for_status=lambda: None)
+    monkeypatch.setattr(notify.httpx, "get", lambda *a, **k: reply)
+    notify.send("hello")
+    out = capsys.readouterr().out
+    assert "WhatsApp send failed" in out and "test-key" not in out
+
+
+def test_whatsapp_sends_every_part(monkeypatch):
+    from types import SimpleNamespace
+
+    got = []
+    monkeypatch.setattr(notify, "WHATSAPP_PHONE", "000")
+    monkeypatch.setattr(notify, "WHATSAPP_APIKEY", "test-key")
+    monkeypatch.setattr(notify, "TELEGRAM_BOT_TOKEN", "")
+    monkeypatch.setattr(notify.time, "sleep", lambda s: None)
+    reply = SimpleNamespace(text="Message queued", raise_for_status=lambda: None)
+    monkeypatch.setattr(notify.httpx, "get", lambda url, params, timeout: got.append(params["text"]) or reply)
+    text = "\n".join(f"line {i}" for i in range(400))
+    notify.send(text)
+    assert len(got) > 1 and "\n".join(got) == text
